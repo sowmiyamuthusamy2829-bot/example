@@ -10,10 +10,10 @@ phases:
   build:
     commands:
       - echo Building Docker image
-      - docker build -t $REPOSITORY_URI:latest .
+      - docker build -t $REPOSITORY_URI:v2 .
 
   post_build:
     commands:
       - echo Pushing Docker image to Amazon ECR
-      - docker push $REPOSITORY_URI:latest
+      - docker push $REPOSITORY_URI:v2
       - echo Build completed successfully

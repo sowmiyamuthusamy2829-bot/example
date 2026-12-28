@@ -25,7 +25,7 @@ spec:
     spec:
       containers:
         - name: eks-web-container
-          image: 747582941753.dkr.ecr.us-west-2.amazonaws.com/eks-web-app:latest
+          image: 747582941753.dkr.ecr.us-west-2.amazonaws.com/eks-web-app:v2
           ports:
             - containerPort: 80
 
