@@ -1,19 +1,19 @@
+
 version: 0.2
 
 phases:
   pre_build:
     commands:
       - echo Logging in to Amazon ECR
-      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $REPOSITORY_URI
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $(echo $REPOSITORY_URI | cut -d '/' -f 1)
 
   build:
     commands:
       - echo Building Docker image
-      - docker build -t eks-web-app .
-      - docker tag eks-web-app:latest $REPOSITORY_URI:latest
+      - docker build -t $REPOSITORY_URI:latest .
 
   post_build:
     commands:
-      - echo Pushing image to ECR
+      - echo Pushing Docker image to Amazon ECR
       - docker push $REPOSITORY_URI:latest
-      - echo Build completed
+      - echo Build completed successfully
